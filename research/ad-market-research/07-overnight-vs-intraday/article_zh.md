@@ -136,4 +136,4 @@ SPY 34 个年份里，有 24 年夜里赚得比白天多（QQQ 是 28 年里 23 
 全部代码和数据都开源在 GitHub：
 github.com/adriannb666/analytics-project-portfolio/tree/main/research/ad-market-research/07-overnight-vs-intraday
 
-如果你对这类用数据验证交易「常识」的内容感兴趣，欢迎来 Discord 搜「交易俱乐部」一起讨论。
+如果你对这类用数据验证交易「常识」的内容感兴趣，欢迎来 Discord 搜「交易俱乐部」一起讨论：discord.gg/ad-market-research
