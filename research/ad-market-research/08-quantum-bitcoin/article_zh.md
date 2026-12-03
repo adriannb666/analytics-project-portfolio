@@ -1,10 +1,20 @@
 # Cloudflare 警告、马斯克说没事：量子真能破解比特币吗？
 
-这两天币圈被一句话搞得很紧张。
+这两天币圈被几条推特搞得很紧张。
 
-Cloudflare CEO Matthew Prince 在 Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等 8 家公司联合表态支持后量子密码迁移之后，公开说了一句「Do not ignore this」，并且提到他们听过一个没有公开的简报，建议「默认 RSA 和 ECC 都已经受到影响」。同一时间，比特币一度跌到 5.7 万美元附近，当天跌了 4% 多。
+12 月 2 日晚（美东时间），Cloudflare CEO Matthew Prince 转发了 Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等科技公司支持后量子密码迁移的联合声明，写道「Do not ignore this」：他们听取了一个简报，细节暂时不能公开，但把加密系统迁移到后量子（他说或许该叫「后 AI」）标准已经很紧迫。有人追问哪些系统受影响，他回答：默认所有用 RSA 或椭圆曲线密码的系统都算。
 
-然后马斯克先是说加密系统该升级了，第二天又转发 Grok 的回答：比特币「目前」不会被实际的量子攻击破解。
+![截图1](screenshots/x_prince.png)
+
+两个小时后，马斯克引用了美国国家安全局（NSA）要求立即迁移后量子密码的公告，说升级加密非常重要，旧协议已经不再安全。
+
+![截图2](screenshots/x_musk_nsa.png)
+
+又过了一个小时，他转发了 Grok 的一条回答，配文是：你的比特币是安全的（暂时）。
+
+![截图3](screenshots/x_musk_safe.png)
+
+同一时间，比特币一度跌到 5.7 万美元附近，当天跌了 4% 多。Prince 后来补充说，现在的最佳做法是按 NSA 的指引迁移到后量子算法，「我们没有完蛋」，但这已经不是演习了。
 
 两边说的都有道理，但都没有给数字。所以这篇我只做两件事：
 
