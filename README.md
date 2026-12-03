@@ -39,6 +39,7 @@ Projects in business analytics, optimization, statistics and quantitative financ
 | [CME weekend gap test](research/ad-market-research/05-cme-gap) | 438 weekends: 96.8% of gaps fill, but a random line at the same distance is hit 96.6% of the time; the opposite level is reached first 59% of the time (p ≈ 0.0003) |
 | [Thanksgiving / Santa Claus rally](research/ad-market-research/06-thanksgiving-rally) | S&P 500, 1950–2025: the 7-day Santa rally averages +1.25% vs +0.26% for random 7-day windows (p ≈ 0.0003), but it has faded since 2010 and "Santa fails → bear market" doesn't hold |
 | [Overnight vs intraday returns](research/ad-market-research/07-overnight-vs-intraday) | Since 1993, $1 in SPY held only overnight became $26; held only during the trading day, $1.15. QQQ intraday-only lost 59% over 27 years. Costs make it untradeable |
+| [Quantum computing vs Bitcoin](research/ad-market-research/08-quantum-bitcoin) | Literature review: qubits needed to break Bitcoin signatures fell from 13M (2022) to <500k (2026); logical qubits still ~12x short. Event study of 7 quantum headlines: no significant BTC drop at 1, 7 or 30 days |
 
 All five studies, with code that re-downloads Binance public data, are in [`research/ad-market-research`](research/ad-market-research).
 
