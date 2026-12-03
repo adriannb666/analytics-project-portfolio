@@ -1,0 +1,277 @@
+<p>这两天币圈被几条推特搞得很紧张。</p>
+<p>12 月 2 日晚（美东时间），Cloudflare CEO Matthew Prince 转发了 Amazon、Anthropic、Apple、Google、Microsoft、OpenAI 等科技公司支持后量子密码迁移的联合声明，写道「Do not ignore this」：他们听取了一个简报，细节暂时不能公开，但把加密系统迁移到后量子（他说或许该叫「后 AI」）标准已经很紧迫。有人追问哪些系统受影响，他回答：默认所有用 RSA 或椭圆曲线密码的系统都算。</p>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/screenshots/x_prince.png"></p>
+<p>两个小时后，马斯克引用了美国国家安全局（NSA）要求立即迁移后量子密码的公告，说升级加密非常重要，旧协议已经不再安全。</p>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/screenshots/x_musk_nsa.png"></p>
+<p>又过了一个小时，他转发了 Grok 的一条回答，配文是：你的比特币是安全的（暂时）。</p>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/screenshots/x_musk_safe.png"></p>
+<p>同一时间，比特币一度跌到 5.7 万美元附近，当天跌了 4% 多。Prince 后来补充说，现在的最佳做法是按 NSA 的指引迁移到后量子算法，「我们没有完蛋」，但这已经不是演习了。</p>
+<p>两边说的都有道理，但都没有给数字。所以这篇我只做两件事：</p>
+<ol>
+<li><strong>找文献</strong>：从 1994 年 Shor 到 2026 年 Google 的最新白皮书，破解比特币到底需要多少量子比特，现在的机器有多少。</li>
+<li><strong>看数据</strong>：过去 7 次「量子威胁」大新闻，比特币当天和之后 30 天怎么走。</li>
+</ol>
+<p>先说结论：<strong>威胁是真的，而且比几年前想象的近得多；但「量子新闻 → 比特币暴跌」这件事，历史数据不支持。</strong></p>
+<hr />
+<h2>一、量子计算机为什么能威胁比特币？</h2>
+<p>比特币的每个地址背后是一对密钥：私钥签名，公钥验证。用的是 secp256k1 椭圆曲线（ECDSA，以及 Taproot 用的 Schnorr），安全性来自「椭圆曲线离散对数问题」（ECDLP）：知道公钥，经典计算机算不出私钥。</p>
+<p>1994 年 Peter Shor 证明，量子计算机可以在多项式时间里解决大数分解和离散对数。也就是说，<strong>只要量子计算机够大，从公钥推出私钥只是时间问题</strong>。</p>
+<p>注意两点，很多讨论都搞混了：</p>
+<ul>
+<li><strong>挖矿（SHA-256）基本不怕量子。</strong> Aggarwal 等人 2018 年在 <em>Ledger</em> 期刊上的分析认为，量子计算对工作量证明只有平方级加速（Grover 算法），而且现有 ASIC 矿机太快，量子矿机短期没有优势。真正的风险在<strong>签名</strong>。</li>
+<li><strong>ECC 比 RSA 更容易被破解。</strong> Roetteler、Naehrig、Svore、Lauter 2017 年（ASIACRYPT）算过：破解 256 位椭圆曲线大约需要 2330 个逻辑比特，比破解 RSA-3072 少得多。比特币恰好用的是更「软」的那个。</li>
+</ul>
+<hr />
+<h2>二、文献：破解门槛在快速下降</h2>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/figures/01_门槛与机器.png"></p>
+<p>把过去十几年的估计放在一张图上（对数坐标），趋势很清楚：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>论文</th>
+<th>目标</th>
+<th>需要的物理量子比特</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2012 前后</td>
+<td>早期估计</td>
+<td>RSA-2048</td>
+<td>约 10 亿</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>Gidney &amp; Ekerå</td>
+<td>RSA-2048</td>
+<td>2000 万</td>
+<td>8 小时</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Webber 等（<em>AVS Quantum Science</em>）</td>
+<td>比特币 ECC-256</td>
+<td>1300 万</td>
+<td>1 天</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>3.17 亿</td>
+<td>1 小时</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>19 亿</td>
+<td>10 分钟</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Gidney（Google）</td>
+<td>RSA-2048</td>
+<td>不到 100 万</td>
+<td>不到 1 周</td>
+</tr>
+<tr>
+<td>2026.3</td>
+<td>Google Quantum AI 白皮书</td>
+<td>比特币 ECC-256</td>
+<td>不到 50 万</td>
+<td><strong>几分钟</strong></td>
+</tr>
+<tr>
+<td>2026.3</td>
+<td>Cain、Xu 等（Caltech / Oratomic）</td>
+<td>ECC-256</td>
+<td>约 2.6 万（中性原子）</td>
+<td>约 10 天</td>
+</tr>
+</tbody>
+</table>
+<p>几个关键点：</p>
+<ul>
+<li><strong>2022 年的 Webber 论文</strong>是币圈最常引用的「安全感来源」：要在 10 分钟内破解比特币签名，需要 19 亿个物理比特，远超任何机器。</li>
+<li><strong>2025 年 Gidney</strong> 把 RSA-2048 的门槛从 2000 万压到 100 万以下，6 年降了 20 倍。</li>
+<li><strong>2026 年 3 月 Google 的白皮书</strong>（合作方包括以太坊基金会的 Justin Drake 和斯坦福的 Dan Boneh）直接针对比特币用的曲线：不到 1200 个逻辑比特、9000 万个 Toffoli 门，换算成不到 50 万个物理比特，<strong>几分钟内</strong>完成。这比之前的估计又降了约 20 倍。Google 没有公开电路，只用零知识证明证明「我们做到了」。</li>
+<li><strong>同一周 Caltech/Oratomic 的论文</strong>说，用可重新排列的中性原子，1 万到 2 万个物理比特就可能跑 Shor 算法，大约 2.6 万个比特约 10 天破解 ECC-256。</li>
+</ul>
+<p>另一边，机器在变大：Google Sycamore 53 个比特（2019）、IBM Eagle 127 个（2021）、IBM 和 Atom Computing 超过 1000 个（2023），Caltech 在 2025 年做出了 6100 个原子的阵列。</p>
+<p><strong>如果按 Caltech/Oratomic 最乐观的路线，需要的和已有的之间只差约 4 倍。</strong> 这就是 Cloudflare 紧张的原因。</p>
+<h3>但「物理比特」不是全部</h3>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/figures/02_逻辑比特差距.png"></p>
+<p>物理比特会出错，要用几十到几百个物理比特纠错，才能得到一个可靠的「逻辑比特」。真正决定能不能跑 Shor 算法的是逻辑比特数量和错误率：</p>
+<ul>
+<li>需要：约 1200 个（Google 2026）到 2330 个（Roetteler 2017）</li>
+<li>目前最多：QuEra 96 个（2026 年 1 月，<em>Nature</em>），IBM 和芝加哥大学 70 个（2026 年 7 月）</li>
+</ul>
+<p><strong>差距大约 12 倍，而且还要在这个规模上跑上亿个门不出错。</strong> 这是 Adam Back 说「早得离谱」、马斯克说「目前没事」的依据。</p>
+<hr />
+<h2>三、哪些比特币真正危险？</h2>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/figures/03_哪些币危险.png"></p>
+<p>量子计算机要从<strong>公钥</strong>推私钥。所以关键是：你的公钥有没有暴露在链上？</p>
+<ul>
+<li><strong>约 170 万枚在早期 P2PK 地址里</strong>：公钥直接写在链上，大部分是中本聪时代挖出来的，很可能早已丢失，永远不会有人去升级。</li>
+<li><strong>再加上重复使用的地址、Taproot 地址等</strong>，Google 白皮书估计公钥已暴露的比特币一共约 <strong>690 万枚，约占总量 1/3</strong>（Deloitte 早年的估计是约 25%）。其中超过 5 年没动过的约 230 万枚。</li>
+<li><strong>现代地址如果从没花过</strong>，链上只有公钥的哈希，静止状态基本安全。</li>
+</ul>
+<p>还有一个更隐蔽的风险：<strong>每次你转账时，公钥会在内存池里暴露几分钟</strong>，直到交易被打包。Google 白皮书说，未来的量子计算机可能在一个区块时间（约 10 分钟）内完成破解，这叫「花费时攻击」（on-spend attack）。Aggarwal 等人 2018 年就提过这个场景。</p>
+<hr />
+<h2>四、防守端：升级已经开始，但比特币最慢</h2>
+<ul>
+<li><strong>2024 年 8 月</strong>，美国 NIST 正式发布三个后量子密码标准（FIPS 203/204/205）。</li>
+<li><strong>2026 年 2 月</strong>，BIP-360（P2QRH，后改名 P2MR）合并进比特币 BIP 仓库，思路是去掉 Taproot 的 key-path，让公钥不再默认暴露。BIP-361 提出分阶段淘汰旧签名。</li>
+<li><strong>2026 年 4 月</strong>，Cloudflare 公布 2029 年完成后量子迁移的路线图。</li>
+<li><strong>2026 年 6 月</strong>，美国第 14409 号行政令推动联邦系统迁移。</li>
+</ul>
+<p>难点在于比特币的治理：改签名算法需要软分叉，而那 170 万枚「中本聪币」要不要冻结，是一个几乎无解的社会问题。冻结等于违背「谁都不能动你的币」，不冻结等于等着被量子黑客拿走、砸盘。</p>
+<h3>中本聪 2010 年怎么说？</h3>
+<p>这两天中本聪的一个老帖子又被翻了出来。2010 年 6 月 14 日，有人在 BitcoinTalk 上问：如果 SHA-256 被攻破怎么办？中本聪回答，SHA-256 非常强，不是 MD5 到 SHA-1 那种渐进式的变化，并说它「can last several decades unless there's some massive breakthrough attack」（除非出现重大突破性攻击，否则能用几十年）。</p>
+<p>他给了两套预案：</p>
+<ul>
+<li><strong>突然被彻底攻破</strong>：大家就问题出现前的诚实链达成一致，把它锁定，换一个新的哈希函数继续跑。</li>
+<li><strong>逐步被削弱</strong>：软件设定在某个区块高度之后启用新哈希，所有人在那之前升级；软件同时给所有旧区块算一遍新哈希，防止有人用「旧哈希相同、内容不同」的区块偷换历史。</li>
+</ul>
+<p>但要注意，<strong>这个帖子讨论的是挖矿和区块链接用的 SHA-256，不是这次的主角</strong>。这次的风险在 secp256k1 椭圆曲线签名上，也就是第一节说的：量子对哈希只有平方级加速，对签名却是 Shor 算法的指数级加速。有意思的是，同一个帖子里，2011 年 3 月就有用户指出，签名方案被削弱比哈希被攻破是更严重的长期问题。</p>
+<p>中本聪这个帖子真正的价值在思路上：<strong>比特币不是不能换密码学，是要提前约好怎么换、在哪个区块高度换</strong>。BIP-360/361 做的就是这件事，只是对象从哈希换成了签名。难度也更大：换哈希不需要用户做什么，换签名则要每个持币人主动把币转到新地址，转不了的（比如丢了私钥的中本聪币）就成了上面那个冻结难题。</p>
+<hr />
+<h2>五、回测：量子新闻真的会让比特币暴跌吗？</h2>
+<p>我挑了 2019 年以来 7 次最有代表性的「量子威胁」新闻，用币安 BTCUSDT 日线（UTC），看前一天收盘到当天收盘、之后 7 天、之后 30 天的涨跌：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>新闻</th>
+<th>当天</th>
+<th>7 天</th>
+<th>30 天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019-10-23</td>
+<td>Google 宣布「量子霸权」（Sycamore）</td>
+<td><strong>-6.90%</strong></td>
+<td>+17.30%</td>
+<td>-4.89%</td>
+</tr>
+<tr>
+<td>2022-01-25</td>
+<td>Webber 论文：1300 万比特一天破解</td>
+<td>+0.81%</td>
+<td>+4.93%</td>
+<td>+1.61%</td>
+</tr>
+<tr>
+<td>2024-12-09</td>
+<td>Google Willow 芯片</td>
+<td>-3.79%</td>
+<td>+3.32%</td>
+<td>-4.11%</td>
+</tr>
+<tr>
+<td>2025-02-19</td>
+<td>微软 Majorana 1</td>
+<td>+1.02%</td>
+<td>-7.31%</td>
+<td>-11.97%</td>
+</tr>
+<tr>
+<td>2025-05-23</td>
+<td>Gidney：RSA 只要不到 100 万比特</td>
+<td>-3.92%</td>
+<td>-5.47%</td>
+<td>-8.57%</td>
+</tr>
+<tr>
+<td>2026-03-31</td>
+<td>Google：ECDLP 不到 1200 逻辑比特</td>
+<td>+2.23%</td>
+<td>+3.08%</td>
+<td>+13.45%</td>
+</tr>
+<tr>
+<td>2026-04-07</td>
+<td>Cloudflare 2029 路线图</td>
+<td>+4.46%</td>
+<td>+8.08%</td>
+<td>+18.29%</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/figures/04_事件回测.png"></p>
+<p>和「随便哪一天」比：</p>
+<table>
+<thead>
+<tr>
+<th>窗口</th>
+<th>7 次平均</th>
+<th>2019 年以来平均</th>
+<th>下跌次数</th>
+<th>随机抽 7 天这么差的概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当天</td>
+<td>-0.87%</td>
+<td>+0.15%</td>
+<td>3/7</td>
+<td>约 19%</td>
+</tr>
+<tr>
+<td>7 天</td>
+<td>+3.42%</td>
+<td>+1.02%</td>
+<td>2/7</td>
+<td>约 80%</td>
+</tr>
+<tr>
+<td>30 天</td>
+<td>+0.54%</td>
+<td>+4.83%</td>
+<td>4/7</td>
+<td>约 30%</td>
+</tr>
+</tbody>
+</table>
+<p>（概率用 bootstrap 算：从 2019 年以来的所有日子里随机抽 7 个同样长度的窗口，重复 2 万次，看平均值不高于事件平均的比例。）</p>
+<p><strong>三个窗口都不显著。</strong> 2019 年 Google 量子霸权那天确实跌了 6.9%（历史上 2% 分位的大跌），但 7 天后反而涨了 17%。2026 年 Google 白皮书把门槛降了 20 倍，是迄今最「实锤」的一次，比特币之后 30 天反而涨了 13%。</p>
+<p style="text-align:center"><img src="https://raw.githubusercontent.com/adriannb666/analytics-project-portfolio/main/research/ad-market-research/08-quantum-bitcoin/figures/05_叠加走势.png"></p>
+<p>把 7 次叠在一起，平均走势基本贴着 0 轴，没有「先跌后跌」或「先跌后反弹」的统一模式。<strong>量子新闻更像是情绪催化剂，真正决定方向的还是当时的大环境</strong>（比如 2025 年 2 月微软那次之后的大跌，同期还有 Bybit 交易所被盗约 15 亿美元和关税冲击）。</p>
+<p>这一次（12 月 3 日）到发稿时比特币跌了约 3.3%，同期还有约 3.14 亿美元的 ETF 资金流出和美债收益率上升，很难全部归到量子上。</p>
+<p>样本只有 7 个，结论只能是「<strong>没有证据表明量子新闻会系统性地压低比特币</strong>」，不能反过来说「量子新闻一定是买点」。</p>
+<hr />
+<h2>六、我的看法</h2>
+<ol>
+<li><strong>威胁的时间表在加速。</strong> 2022 年的「19 亿个比特」已经过时，2026 年的估计是几十万甚至几万个物理比特。按文献的趋势，2030 年前后出现能威胁 ECC 的机器，不再是科幻。</li>
+<li><strong>但离「明天就能偷币」还很远。</strong> 逻辑比特还差 12 倍左右，大规模纠错还没有被证明。马斯克/Grok 说「目前安全」是对的。</li>
+<li><strong>真正的风险是迁移速度。</strong> 银行、Cloudflare、Google 都在 2029-2030 年完成迁移；比特币的 BIP-360 才刚合并，软分叉和「中本聪币怎么办」还没有共识。如果有一天量子进展突然加速，比特币会是最后一个完成升级的。</li>
+<li><strong>对交易来说，量子新闻目前是噪音。</strong> 7 次历史事件里，当天下跌的平均幅度不显著，30 天后的表现和平时没有统计差别。</li>
+</ol>
+<p><strong>普通持币者能做的</strong>：不要重复使用地址；尽量不要把大额长期放在公钥已暴露的地址里；关注 BIP-360 的进展，等量子安全地址可用时及时迁移。</p>
+<hr />
+<h3>参考文献</h3>
+<ol>
+<li>Shor, P. W. (1994). <em>Algorithms for quantum computation: discrete logarithms and factoring.</em> FOCS.</li>
+<li>Roetteler, M., Naehrig, M., Svore, K. M., &amp; Lauter, K. (2017). <em>Quantum resource estimates for computing elliptic curve discrete logarithms.</em> ASIACRYPT 2017. arXiv:1706.06752.</li>
+<li>Aggarwal, D., Brennen, G., Lee, T., Santha, M., &amp; Tomamichel, M. (2018). <em>Quantum attacks on Bitcoin, and how to protect against them.</em> Ledger, 3. arXiv:1710.10377.</li>
+<li>Gidney, C., &amp; Ekerå, M. (2019/2021). <em>How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits.</em> Quantum, 5, 433.</li>
+<li>Webber, M., Elfving, V., Weidt, S., &amp; Hensinger, W. K. (2022). <em>The impact of hardware specifications on reaching quantum advantage in the fault tolerant regime.</em> AVS Quantum Science, 4(1).</li>
+<li>Gidney, C. (2025). <em>How to factor 2048 bit RSA integers with less than a million noisy qubits.</em> arXiv:2505.15917.</li>
+<li>Google Quantum AI 等 (2026.3). 关于 ECDLP-256 资源估计的白皮书（与以太坊基金会、斯坦福合作）。</li>
+<li>Cain, M., Xu, Q. 等 (2026.3). Caltech / Oratomic 关于中性原子架构运行 Shor 算法的论文。</li>
+<li>NIST (2024). FIPS 203 / 204 / 205 后量子密码标准。</li>
+<li>BIP-360（P2QRH / P2MR）与 BIP-361，bitcoin/bips 仓库。</li>
+<li>Satoshi Nakamoto (2010-06-14). Re: SHA-256 collision. BitcoinTalk, topic 191, msg1585.</li>
+</ol>
+<p>数据：币安 BTCUSDT 日线（2019-01-01 至 2026-12-03），代码和数据都在 GitHub：
+github.com/adriannb666/analytics-project-portfolio/tree/main/research/ad-market-research/08-quantum-bitcoin</p>
+<p><em>本文不构成投资建议。</em></p>
+<hr />
+<p>想看更多这类数据研究、一起讨论交易，欢迎加入我们的 Discord：<strong>discord.gg/ad-market-research</strong>（Discord 搜「交易俱乐部」）</p>
