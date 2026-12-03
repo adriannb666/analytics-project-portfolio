@@ -92,6 +92,19 @@ Cloudflare CEO Matthew Prince 在 Amazon、Anthropic、Apple、Google、Microsof
 
 难点在于比特币的治理：改签名算法需要软分叉，而那 170 万枚「中本聪币」要不要冻结，是一个几乎无解的社会问题。冻结等于违背「谁都不能动你的币」，不冻结等于等着被量子黑客拿走、砸盘。
 
+### 中本聪 2010 年怎么说？
+
+这两天中本聪的一个老帖子又被翻了出来。2010 年 6 月 14 日，有人在 BitcoinTalk 上问：如果 SHA-256 被攻破怎么办？中本聪回答，SHA-256 非常强，不是 MD5 到 SHA-1 那种渐进式的变化，并说它「can last several decades unless there's some massive breakthrough attack」（除非出现重大突破性攻击，否则能用几十年）。
+
+他给了两套预案：
+
+- **突然被彻底攻破**：大家就问题出现前的诚实链达成一致，把它锁定，换一个新的哈希函数继续跑。
+- **逐步被削弱**：软件设定在某个区块高度之后启用新哈希，所有人在那之前升级；软件同时给所有旧区块算一遍新哈希，防止有人用「旧哈希相同、内容不同」的区块偷换历史。
+
+但要注意，**这个帖子讨论的是挖矿和区块链接用的 SHA-256，不是这次的主角**。这次的风险在 secp256k1 椭圆曲线签名上，也就是第一节说的：量子对哈希只有平方级加速，对签名却是 Shor 算法的指数级加速。有意思的是，同一个帖子里，2011 年 3 月就有用户指出，签名方案被削弱比哈希被攻破是更严重的长期问题。
+
+中本聪这个帖子真正的价值在思路上：**比特币不是不能换密码学，是要提前约好怎么换、在哪个区块高度换**。BIP-360/361 做的就是这件事，只是对象从哈希换成了签名。难度也更大：换哈希不需要用户做什么，换签名则要每个持币人主动把币转到新地址，转不了的（比如丢了私钥的中本聪币）就成了上面那个冻结难题。
+
 ---
 
 ## 五、回测：量子新闻真的会让比特币暴跌吗？
@@ -155,6 +168,7 @@ Cloudflare CEO Matthew Prince 在 Amazon、Anthropic、Apple、Google、Microsof
 8. Cain, M., Xu, Q. 等 (2026.3). Caltech / Oratomic 关于中性原子架构运行 Shor 算法的论文。
 9. NIST (2024). FIPS 203 / 204 / 205 后量子密码标准。
 10. BIP-360（P2QRH / P2MR）与 BIP-361，bitcoin/bips 仓库。
+11. Satoshi Nakamoto (2010-06-14). Re: SHA-256 collision. BitcoinTalk, topic 191, msg1585.
 
 数据：币安 BTCUSDT 日线（2019-01-01 至 2026-12-03），代码和数据都在 GitHub：
 github.com/adriannb666/analytics-project-portfolio/tree/main/research/ad-market-research/08-quantum-bitcoin
