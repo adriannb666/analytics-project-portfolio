@@ -1,6 +1,6 @@
 # AD市场研究 · Market Research
 
-> **English summary.** Data studies on Bitcoin and US stocks published on Zhihu (@阿德里安). Each folder has code that re-downloads public market data (Binance, or Yahoo Finance for the US stock studies) and reproduces every number, the results, and the article figures. Highlights: a rule-based ICT strategy backtest (473 trades, −57R after fees; no better than on random-walk prices), an hour-of-day study (US Eastern 5–6 pm carries about two-thirds of BTC's 2020–2026 log return, t = 4.97), a 1.05-million-position leverage survival simulation (median life of a 100x position: 4.6 hours), a test of the "CME gaps always fill" rule (they do 97% of the time, but so does a random line, and the opposite level is reached first more often), an S&P 500 Thanksgiving/Santa Claus rally test (1950–2025: real, p ≈ 0.0003, but faded since 2010), and an overnight-vs-intraday split of SPY and QQQ (since 1993, SPY held only overnight: $1 → $26; only intraday: $1 → $1.15).
+> **English summary.** Data studies on Bitcoin and US stocks published on Zhihu (@阿德里安). Each folder has code that re-downloads public market data (Binance, or Yahoo Finance for the US stock studies) and reproduces every number, the results, and the article figures. Highlights: a rule-based ICT strategy backtest (473 trades, −57R after fees; no better than on random-walk prices), an hour-of-day study (US Eastern 5–6 pm carries about two-thirds of BTC's 2020–2026 log return, t = 4.97), a 1.05-million-position leverage survival simulation (median life of a 100x position: 4.6 hours), a test of the "CME gaps always fill" rule (they do 97% of the time, but so does a random line, and the opposite level is reached first more often), an S&P 500 Thanksgiving/Santa Claus rally test (1950–2025: real, p ≈ 0.0003, but faded since 2010), an overnight-vs-intraday split of SPY and QQQ (since 1993, SPY held only overnight: $1 → $26; only intraday: $1 → $1.15), and a backtest of bear-market bottom models (of six, only two called the 2022 bottom within 4%; applied to this cycle they point to $34.7k–$37.5k).
 
 加密货币与美股的数据研究、回测代码和配图。每一篇研究一个文件夹，包含：
 
@@ -22,6 +22,7 @@
 | 06 | 2026-11-19 | [「圣诞行情」是真的吗](06-thanksgiving-rally/) | 标普 500 年底最后 5 天 + 新年头 2 天平均 +1.25%，随机 7 天只有 +0.26%（p ≈ 0.0003）；但 2010 年后基本消失，「圣诞老人不来熊市就来」不成立 |
 | 07 | 2026-11-30 | [美股的钱都是夜里赚的？](07-overnight-vs-intraday/) | 1993 年起只在夜里持有 SPY，1 美元变 26 美元；只在白天持有，1.15 美元。QQQ 白天持有 27 年亏 59%。差距在缩小，但交易成本让它基本无法套利 |
 | 08 | 2026-12-03 | [量子计算离破解比特币有多远？](08-quantum-bitcoin/) | 文献：破解比特币签名的门槛从 2022 年的 1300 万物理比特降到 2026 年不到 50 万；逻辑比特还差约 12 倍。回测 7 次量子新闻：比特币当天、7 天、30 天都没有显著下跌 |
+| 09 | 2026-12-05 | [比特币这轮熊市的底在哪？](09-btc-bear-bottom/) | 历次熊市跌幅 93%→85%→84%→77%，本轮已 −67.5%。用前三轮回测 2022 年底部，只有直线递减和牛市回吐比例误差在 4% 以内，两者指向本轮 34,731–37,508 美元；200 周均线、实现价格等老“地板”已全部跌穿 |
 
 ## 怎么复现
 
