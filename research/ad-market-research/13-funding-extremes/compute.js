@@ -1,26 +1,32 @@
-// Study 13: 资金费率极端时反着做有没有用？需要先加载 ../common/browser.js（全局 H）。在 fapi.binance.com 页面运行。
-// 数据：币安 U 本位永续 BTCUSDT / ETHUSDT 的资金费率（每 8 小时一次）和 8 小时 K 线。
+// Study 13: 资金费率极端时反着做有没有用？需要先加载 ../common/browser.js（全局 H）。
+// 数据：Deribit 永续合约 BTC-PERPETUAL / ETH-PERPETUAL 的资金费率历史（公开接口，每小时一条，含 8 小时折算费率 interest_8h 和指数价格）。
+// 币安合约接口在美国无法访问（HTTP 451），所以换用 Deribit。每天取 00/08/16 UTC 三个点，和币安的结算时间对齐。
 // 「极端」用过去 365 天的滚动分位数定义（只用当时已知的数据，没有未来函数）。
 (function (G) {
   const HZ = { "1d": 3, "3d": 9, "7d": 21, "30d": 90 };
   const WIN = 1095; // 365 天 × 3 次
 
+  async function deribit(H, inst, startMs, endMs) {
+    const all = [];
+    for (let t = startMs; t < endMs; t += 30 * 864e5) {
+      const e = Math.min(t + 30 * 864e5, endMs);
+      const url = `https://www.deribit.com/api/v2/public/get_funding_rate_history?instrument_name=${inst}&start_timestamp=${t}&end_timestamp=${e}`;
+      let j;
+      for (let k = 0; k < 4; k++) { try { j = await (await fetch(url)).json(); if (j.result) break; } catch (err) {} await H.sleep(800 * (k + 1)); }
+      for (const x of j.result) if (x.timestamp >= t && x.timestamp < e) all.push({ t: x.timestamp, r: x.interest_8h, p: x.index_price });
+    }
+    const seen = new Set();
+    return all.filter((x) => (seen.has(x.t) ? false : seen.add(x.t))).sort((a, b) => a.t - b.t);
+  }
+
   async function one(H, sym) {
     const start = Date.UTC(2019, 8, 10);
-    const f = await H.funding(sym, start, Date.now());
-    const k = await H.binance(sym, "8h", start, Date.now(), "https://fapi.binance.com/fapi/v1/klines");
-    const px = new Map(k.map((x) => [x.t, x.o]));
-    const ts = k.map((x) => x.t);
-    const tIndex = new Map(ts.map((t, i) => [t, i]));
-    const opens = k.map((x) => x.o);
-    // 资金费率时间对齐到 8 小时整点
-    const rows = [];
-    for (const x of f) {
-      const t = Math.round(x.t / 28800e3) * 28800e3;
-      const i = tIndex.get(t);
-      if (i == null) continue;
-      rows.push({ t, i, r: x.r });
-    }
+    const hourly = await deribit(H, sym, start, Date.now());
+    const priceAt = new Map(hourly.map((x) => [x.t, x.p]));
+    // 每 8 小时一个观测点（00/08/16 UTC）
+    const rows = hourly.filter((x) => new Date(x.t).getUTCHours() % 8 === 0).map((x, i) => ({ t: x.t, i, r: x.r }));
+    const opens = rows.map((x) => priceAt.get(x.t));
+    const px = new Map(rows.map((x) => [x.t, priceAt.get(x.t)]));
     const out = { sym, n: rows.length, from: H.ymd(rows[0].t), to: H.ymd(rows[rows.length - 1].t) };
     // 每一期：滚动分位、未来收益、未来 21 期累计资金费率
     const obs = [];
@@ -30,7 +36,7 @@
       for (let m = j - WIN; m < j; m++) if (rows[m].r < cur) below++;
       const o = { j, t: rows[j].t, r: cur, pct: below / WIN };
       const i = rows[j].i;
-      for (const [name, h] of Object.entries(HZ)) o[name] = i + h < opens.length ? opens[i + h] / opens[i] - 1 : null;
+      for (const [name, h] of Object.entries(HZ)) o[name] = i + h < opens.length && rows[i + h].t - rows[i].t === h * 28800e3 ? opens[i + h] / opens[i] - 1 : null;
       let carry = 0;
       for (let m = j + 1; m <= j + 21 && m < rows.length; m++) carry += rows[m].r;
       o.carry7d = carry;
@@ -76,13 +82,13 @@
     }
     weekly.push(wk);
     out.weekly = weekly.map((x) => [x.d, H.r((x.s / x.n) * 3 * 365, 4), H.r(x.p, 2)]);
-    out.stats = { mean_r: H.r(H.mean(rows.map((x) => x.r)), 6), share_neg: H.r(H.share(rows, (x) => x.r < 0), 3), share_default: H.r(H.share(rows, (x) => Math.abs(x.r - 0.0001) < 1e-7), 3) };
+    out.stats = { mean_r: H.r(H.mean(rows.map((x) => x.r)), 6), share_neg: H.r(H.share(rows, (x) => x.r < 0), 3) };
     return out;
   }
 
   async function run() {
     const H = G.H;
-    return { BTC: await one(H, "BTCUSDT"), ETH: await one(H, "ETHUSDT") };
+    return { BTC: await one(H, "BTC-PERPETUAL"), ETH: await one(H, "ETH-PERPETUAL") };
   }
   G.STUDY13 = run;
 })(typeof globalThis !== "undefined" ? globalThis : this);
