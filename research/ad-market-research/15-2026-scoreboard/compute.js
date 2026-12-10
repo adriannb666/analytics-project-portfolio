@@ -17,6 +17,7 @@
     for (const [sym, name, group] of LIST) {
       let px;
       try { px = await H.yahoo(sym, "2024-12-20"); } catch (e) { out.assets.push({ sym, name, group, error: String(e) }); continue; }
+      if (!px.length || !px.some((x) => x.d <= "2025-12-31")) { out.assets.push({ sym, name, group, error: "no data" }); continue; }
       const y24 = px.filter((x) => x.d <= "2024-12-31").pop();
       const y25 = px.filter((x) => x.d <= "2025-12-31").pop();
       const ytd = px.filter((x) => x.d > y25.d);
