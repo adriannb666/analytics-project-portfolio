@@ -29,7 +29,7 @@ Projects in business analytics, optimization, statistics and quantitative financ
 | [Celonis employer analysis](projects/celonis-employer-analysis) | Non-destructive preprocessing of 758 postings and 933 reviews with data-quality flags | ✅ |
 | [Bitcoin dynamic allocation (capstone)](research/bitcoin-dynamic-allocation) | MDP / Bellman rebalancing policy; supporting experiments rerun, final DP code not yet recovered | Partly |
 
-## Crypto market research (AD市场研究)
+## Market research (AD市场研究)
 
 | Study | Result |
 | --- | --- |
@@ -41,7 +41,7 @@ Projects in business analytics, optimization, statistics and quantitative financ
 | [Overnight vs intraday returns](research/ad-market-research/07-overnight-vs-intraday) | Since 1993, $1 in SPY held only overnight became $26; held only during the trading day, $1.15. QQQ intraday-only lost 59% over 27 years. Costs make it untradeable |
 | [Quantum computing vs Bitcoin](research/ad-market-research/08-quantum-bitcoin) | Literature review: qubits needed to break Bitcoin signatures fell from 13M (2022) to <500k (2026); logical qubits still ~12x short. Event study of 7 quantum headlines: no significant BTC drop at 1, 7 or 30 days |
 
-All five studies, with code that re-downloads Binance public data, are in [`research/ad-market-research`](research/ad-market-research).
+All eight studies, with code that re-downloads public market data (Binance, or Yahoo Finance for the US stock studies), are in [`research/ad-market-research`](research/ad-market-research).
 
 Also included: the [TVEM Bands](projects/tvem-bands) TradingView indicator, a [B-SIM marketing case](projects/bsim-marketing), and supporting code ([Python](practice/python-fundamentals), [R regression](practice/r-regression), [indicator conversions](practice/indicator-conversions), [MATLAB](practice/matlab-image-arithmetic), a [résumé generator](tools/resume-generator)).
 
